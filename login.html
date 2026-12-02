@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login | Street Light Monitoring System</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+
+    background:
+        linear-gradient(
+            135deg,
+            #020617,
+            #172554,
+            #2563eb
+        );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+.login-container {
+
+    width: 100%;
+    max-width: 430px;
+
+    background: white;
+
+    border-radius: 20px;
+
+    padding: 40px;
+
+    box-shadow:
+        0 20px 60px
+        rgba(0,0,0,0.3);
+}
+
+.logo {
+
+    width: 70px;
+    height: 70px;
+
+    margin: auto;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 35px;
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #1e40af
+        );
+}
+
+h1 {
+
+    text-align: center;
+
+    margin: 20px 0 8px;
+
+    color: #172554;
+
+    font-size: 25px;
+}
+
+.subtitle {
+
+    text-align: center;
+
+    color: #64748b;
+
+    font-size: 14px;
+
+    margin-bottom: 30px;
+
+    line-height: 1.5;
+}
+
+label {
+
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-weight: bold;
+
+    color: #334155;
+
+    font-size: 14px;
+}
+
+input {
+
+    width: 100%;
+
+    padding: 13px;
+
+    margin-bottom: 20px;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 10px;
+
+    font-size: 15px;
+
+    outline: none;
+}
+
+input:focus {
+
+    border-color: #2563eb;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(37,99,235,0.12);
+}
+
+button {
+
+    width: 100%;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #1d4ed8
+        );
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+button:hover {
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 8px 18px
+        rgba(37,99,235,0.3);
+}
+
+.error-message {
+
+    display: none;
+
+    background: #fee2e2;
+
+    color: #991b1b;
+
+    padding: 12px;
+
+    border-radius: 8px;
+
+    margin-bottom: 20px;
+
+    font-size: 14px;
+
+    text-align: center;
+}
+
+.footer-text {
+
+    text-align: center;
+
+    margin-top: 25px;
+
+    color: #94a3b8;
+
+    font-size: 12px;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="login-container">
+
+
+    <div class="logo">
+        💡
+    </div>
+
+
+    <h1>
+        System Login
+    </h1>
+
+
+    <div class="subtitle">
+
+        Centralized Street Light Monitoring System
+
+        <br>
+
+        Secure Administrator Access
+
+    </div>
+
+
+    <div
+        class="error-message"
+        id="errorMessage"
+    ></div>
+
+
+    <form
+        id="loginForm"
+    >
+
+
+        <label>
+            Email
+        </label>
+
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Enter your email"
+            required
+        >
+
+
+        <label>
+            Password
+        </label>
+
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter your password"
+            required
+        >
+
+
+        <button
+            type="submit"
+        >
+
+            🔐 Login to Dashboard
+
+        </button>
+
+
+    </form>
+
+
+    <div class="footer-text">
+
+        Centralized Monitoring System for Street Light
+        Fault Detection and Location Tracking
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+
+const API_URL =
+    "http://127.0.0.1:5000";
+
+
+document
+    .getElementById(
+        "loginForm"
+    )
+    .addEventListener(
+        "submit",
+
+        async function(event) {
+
+
+            event.preventDefault();
+
+
+            const email =
+                document
+                .getElementById(
+                    "email"
+                )
+                .value;
+
+
+            const password =
+                document
+                .getElementById(
+                    "password"
+                )
+                .value;
+
+
+            const errorMessage =
+                document
+                .getElementById(
+                    "errorMessage"
+                );
+
+
+            errorMessage.style.display =
+                "none";
+
+
+            try {
+
+
+                const response =
+                    await fetch(
+
+                        API_URL + "/login",
+
+                        {
+
+                            method:
+                                "POST",
+
+                            headers:
+                                {
+
+                                    "Content-Type":
+                                        "application/json"
+
+                                },
+
+                            body:
+                                JSON.stringify(
+                                    {
+
+                                        email:
+                                            email,
+
+                                        password:
+                                            password
+
+                                    }
+                                )
+
+                        }
+
+                    );
+
+
+                const result =
+                    await response.json();
+
+
+                if (
+                    response.ok
+                ) {
+
+
+                    window.location.href =
+                        "index.html";
+
+
+                }
+
+                else {
+
+
+                    errorMessage.textContent =
+                        result.error ||
+                        "Invalid email or password.";
+
+
+                    errorMessage.style.display =
+                        "block";
+
+
+                }
+
+
+            }
+
+            catch(error) {
+
+
+                console.error(
+                    error
+                );
+
+
+                errorMessage.textContent =
+                    "Unable to connect to the Flask server. Please make sure app.py is running.";
+
+
+                errorMessage.style.display =
+                    "block";
+
+
+            }
+
+
+        }
+
+    );
+
+
+</script>
+
+
+</body>
+
+</html>
